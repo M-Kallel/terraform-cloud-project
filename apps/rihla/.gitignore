@@ -1,0 +1,6 @@
+.venv/
+db.sqlite3
+.local-secret
+__pycache__/
+staticfiles/
+.env
