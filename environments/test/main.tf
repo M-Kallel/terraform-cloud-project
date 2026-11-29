@@ -27,18 +27,19 @@ module "load_balancer" {
   alb_sg     = module.security.alb_sg
 }
 module "compute" {
-  source           = "../../modules/compute"
-  prefix           = local.prefix
-  app_ids          = module.network.app_ids
-  app_sg           = module.security.app_sg
-  target_arn       = module.load_balancer.target_arn
-  instance_type    = var.instance_type
-  min_size         = var.min_size
-  max_size         = var.max_size
-  desired_capacity = var.desired_capacity
-  tags             = local.tags
-  depends_on       = [module.network, module.security, module.load_balancer]
-  ami_id           = "ami-062caee4b7b602eb0"
+  instance_profile_name = "LabInstanceProfile"
+  source                = "../../modules/compute"
+  prefix                = local.prefix
+  app_ids               = module.network.app_ids
+  app_sg                = module.security.app_sg
+  target_arn            = module.load_balancer.target_arn
+  instance_type         = var.instance_type
+  min_size              = var.min_size
+  max_size              = var.max_size
+  desired_capacity      = var.desired_capacity
+  tags                  = local.tags
+  depends_on            = [module.network, module.security, module.load_balancer]
+  ami_id                = "ami-062caee4b7b602eb0"
 }
 module "database" {
   source            = "../../modules/database"

@@ -39,3 +39,8 @@ variable "ami_id" {
   type        = string
   default     = null
 }
+variable "instance_profile_name" {
+  description = "Existing IAM instance profile attached to web instances."
+  type        = string
+  default     = null
+}

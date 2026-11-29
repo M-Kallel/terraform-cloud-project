@@ -12,6 +12,12 @@ resource "aws_launch_template" "web" {
   instance_type          = var.instance_type
   vpc_security_group_ids = [var.app_sg]
   user_data              = filebase64("${path.module}/user_data.sh")
+  dynamic "iam_instance_profile" {
+    for_each = var.instance_profile_name == null ? [] : [var.instance_profile_name]
+    content {
+      name = iam_instance_profile.value
+    }
+  }
   metadata_options {
     http_tokens = "required"
   }
